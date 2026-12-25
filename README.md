@@ -1,60 +1,24 @@
 # java-design-patterns
 
-A small Java workspace intended for studying design patterns.
+## Strategy pattern
 
-## Current contents
+[App.java](src/App.java) calculates shipping fees in whole currency units.
+The caller supplies a `ShippingStrategy` to `quote`, which checks the parcel
+weight before calling the chosen pricing rule.
 
-The repository currently contains only the generated starter program:
-
-| Path | Class | What it does |
+| Strategy | Rule | Fee for 1,200 g |
 | --- | --- | --- |
-| [`src/App.java`](src/App.java) | `App` | Defines `main` and prints `Hello, World!` |
+| `FLAT` | 60 per parcel | 60 |
+| `BY_WEIGHT` | 20 for the first 500 g, then 10 per additional 500 g or part thereof | 40 |
 
-No design-pattern implementation has been added yet. This index describes the files currently present; it is not a catalogue of Java design patterns.
+To introduce free shipping, pass `grams -> 0` to the same method. The
+[regression tests](tests/StrategyTest.java) cover this substitution, both
+sides of the 500 g boundary, and invalid weight.
 
-## Project layout
+## Run with a JDK
 
-```text
-.
-├── .vscode/settings.json
-├── README.md
-└── src/
-    └── App.java
-```
-
-The VS Code workspace configuration uses:
-
-- `src/` for Java source files
-- `bin/` for compiled classes
-- `lib/**/*.jar` for optional referenced libraries
-
-There is currently no `lib/` directory, third-party dependency, test suite, Gradle build, or Maven build.
-
-## Prerequisites
-
-- A JDK with `javac` and `java` available on `PATH`
-- Optionally, VS Code with Java support
-
-The repository does not pin a JDK version.
-
-## Compile and run
-
-From the repository root on a POSIX shell:
-
-```bash
-mkdir -p bin
-javac -d bin src/App.java
+```sh
+javac -d bin src/App.java tests/StrategyTest.java
 java -cp bin App
+java -ea -cp bin StrategyTest
 ```
-
-Expected output:
-
-```text
-Hello, World!
-```
-
-VS Code users can also open the folder and run `App.main`; `.vscode/settings.json` supplies the source, output, and referenced-library paths.
-
-## Adding study examples
-
-Place new Java sources under `src/`. When pattern examples are added, this README should be extended with links to the actual packages/classes and any commands or tests introduced with them.
